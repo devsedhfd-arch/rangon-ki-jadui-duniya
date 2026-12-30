@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رنگوں کی جادوئی دنیا</title>
-<meta name="claude:search" content="Two Urdu party games for children. In the colour game players take turns popping a coloured balloon, opening a numbered gift box and answering a question or doing a fun activity to win stars. In the animal game they ask five questions about a hidden animal and guess it. With sound effects, music and animal noises. Bright sky, rainbow and hills scene. Also: kids learning game, classroom quiz, colour game, Rangon ki Jadui Duniya.">
+<meta name="claude:search" content="Two Urdu party games for children. In the colour game players take turns popping a coloured balloon, opening a numbered gift box and answering a question or doing a fun activity to win stars. In the animal game they ask five questions about a hidden animal and guess it. Questions and options are read aloud in Urdu. With sound effects, music and animal noises. Bright sky, rainbow and hills scene. Also: kids learning game, classroom quiz, colour game, Rangon ki Jadui Duniya.">
 <meta name="theme-color" content="#8fdcff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
 <style>
@@ -137,10 +137,16 @@ h1{font-size:clamp(23px,5vw,40px);line-height:2;color:#5b1fae;text-shadow:0 0 3p
 #gold{display:inline-block;background:#ffd84a;border-radius:14px;padding:0 16px;font-weight:700}
 #q{font-size:clamp(20px,4vw,28px);font-weight:700;line-height:2.1;margin:4px 0 12px}
 #ans{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-#ans button{min-height:64px;padding:4px 12px 10px;border-radius:18px;background:#eef6ff;box-shadow:0 5px 0 #b9d3ee;font-size:19px}
-#ans button:not(:disabled):hover{background:#dcecff}
-#ans .ok{background:#1f8a4c;color:#fff;box-shadow:0 5px 0 #0f5a2e}
-#ans .no{background:#ffe1d6;box-shadow:0 5px 0 #e8a58d}
+#ans .a{min-height:64px;padding:4px 12px 10px;border-radius:18px;background:#eef6ff;box-shadow:0 5px 0 #b9d3ee;font-size:19px}
+#ans .a:not(:disabled):hover{background:#dcecff}
+#ans .a.ok{background:#1f8a4c;color:#fff;box-shadow:0 5px 0 #0f5a2e}
+#ans .a.no{background:#ffe1d6;box-shadow:0 5px 0 #e8a58d}
+.op{display:flex;gap:8px}.op .a{flex:1}
+.hear{flex:none;width:52px;border-radius:18px;background:#5b1fae;box-shadow:0 5px 0 #3b0f78;display:grid;place-items:center}
+.hear svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dumb .hear,.dumb #say{display:none}
+#ans .a.mine{background:#ffe894;box-shadow:0 5px 0 #d9b32f}
+#ans .a.saying,#who .saying{background:#ffd84a;box-shadow:0 5px 0 #c99a00}#q.saying{color:#5b1fae}
 #time{height:26px;border-radius:13px;background:#ece9f7;overflow:hidden;margin:8px 0 14px}
 #time i{display:block;height:100%;width:100%;background:var(--c);transition:width 1s linear}
 #fb{min-height:44px;margin:12px 0;font-size:19px}
@@ -209,7 +215,7 @@ h1{font-size:clamp(23px,5vw,40px);line-height:2;color:#5b1fae;text-shadow:0 0 3p
 /* phones: whole turn on one screen, thumb-sized buttons */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-@media(hover:none){.bal:hover{filter:none}.box:not(:disabled):hover{transform:none}#ans button:not(:disabled):not(.ok):not(.no):hover{background:#eef6ff}#ans button:active,#who button:active,#asks button:active,.bal:active{filter:brightness(.92)}}
+@media(hover:none){.bal:hover{filter:none}.box:not(:disabled):hover{transform:none}#ans .a:not(:disabled):not(.ok):not(.no):hover{background:#eef6ff}#ans .a:active,#who button:active,#asks button:active,.bal:active{filter:brightness(.92)}}
 @media(max-width:620px),(max-height:480px){
  .app{padding:8px 10px 24px}
  header{margin-bottom:8px}
@@ -226,7 +232,7 @@ button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-sel
  #modes{margin:4px 0}#modes i{font-size:36px;line-height:1.2}#modes button{font-size:16px;padding:6px 4px 10px}
  #setup h2{font-size:22px}#setup p{font-size:15px;line-height:1.9}#list{gap:6px;min-height:48px}
  #pic{font-size:62px;line-height:1.2;padding:0}#tags{font-size:14px;line-height:1.7}
- #q{margin:0 0 8px;line-height:2}#ans{gap:10px}#ans button{min-height:54px;padding:0 10px 8px}
+ #q{margin:0 0 8px;line-height:2}#ans{gap:10px}#ans .a{min-height:54px;padding:0 10px 8px}
  #fb{margin:8px 0;font-size:17px;min-height:36px}#fb b{font-size:20px}
  #quiz .row .btn,#beast .row .btn{flex:1 1 120px;padding-inline:10px}
  #beast{position:relative}
@@ -339,16 +345,17 @@ const BEASTS=[
 ['🦈','شارک','Shark','مچھلیاں','ایک بھی نہیں','سرمئی','ہاں، سمندر میں','نوکیلے دانتوں کی قطاریں'],
 ['🦆','بطخ','Duck','دانے اور کیڑے','2','سفید یا بھورا','صرف چھوٹے کیڑوں کا','پانی میں تیرنا، قیں قیں','duck'],
 ['🐝','شہد کی مکھی','Bee','پھولوں کا رس','6','پیلا اور کالا','نہیں','شہد بناتی ہے','bee']];
+const EAR='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
 const PRAISE=['شاباش!','زبردست!','بہت خوب!','کمال کر دیا!','واہ واہ!'];
 
 /* ---------- sound: everything is synthesised, no files ---------- */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('rjd-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rjd-'+k,JSON.stringify(v))}catch{}}};
-let sound=store.get('sound',true), music=store.get('music',true), ac, sfx, mus, noiseBuf;
+let sound=store.get('sound',true), music=store.get('music',true), ac, sfx, mus, vox, noiseBuf;
 function audio(){
   if(!ac){
     const A=window.AudioContext||window.webkitAudioContext; if(!A)return null;
     ac=new A(); const comp=ac.createDynamicsCompressor(); comp.connect(ac.destination);
-    sfx=ac.createGain(); mus=ac.createGain(); sfx.connect(comp); mus.connect(comp);
+    sfx=ac.createGain(); mus=ac.createGain(); vox=ac.createGain(); vox.gain.value=1.3; vox.connect(comp); sfx.connect(comp); mus.connect(comp);
     noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     levels();
   }
@@ -400,15 +407,41 @@ setInterval(()=>{
     if(n)tone(n,at,.3,{type:'triangle',vol:.45,out:mus}); if(beat%4===0)tone(BASS[beat/4%8]/2,at,.55,{vol:.7,out:mus}); if(beat%4===2)tone(BASS[(beat-2)/4%8]*.75,at,.3,{vol:.4,out:mus});
     beat++;due+=.27}
 },200);
-// Urdu speech, only on devices that have an Urdu voice
-let voice=null; const synth=window.speechSynthesis;
-const findVoice=()=>{voice=synth?.getVoices().find(v=>/^ur/i.test(v.lang))||null;$('say').hidden=!voice};
+// Voice-over. voice/*.mp3 are small packs of spoken lines: one per question, one per animal, plus shared ones.
+// voice.json says which pack, and which bytes in it, hold each line. The next question's pack loads a turn ahead.
+let voice=null,bank=null,clips={},talkId=0,stopNow=null; const synth=window.speechSynthesis;
+const canTalk=()=>document.body.classList.toggle('dumb',!voice&&!bank);
+const findVoice=()=>{voice=synth?.getVoices().find(v=>/^ur/i.test(v.lang))||null;canTalk()};
 try{findVoice();synth?.addEventListener?.('voiceschanged',findVoice)}catch{}
-function hush(){try{synth?.cancel()}catch{} levels()}
-function say(t){
-  if(!voice||!sound)return; hush();
+const packs={};
+const pack_=n=>packs[n]??=fetch('voice/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete packs[n];return null});
+const ready=fetch('voice.json').then(r=>r.json()).then(m=>{bank=m;canTalk();pack_('core')}).catch(()=>{});
+// one decoded clip, or null; kept so that a line is only ever prepared once
+const clip=t=>clips[t]??=(async()=>{const[n,at,len]=bank.lines[t],d=await pack_(n);if(!d){delete clips[t];return null}return ac.decodeAudioData(d.slice(at,at+len)).catch(()=>null)})();
+async function preload(...ts){await ready;if(!bank)return;for(const t of ts)if(bank.lines[t])ac?clip(t):pack_(bank.lines[t][0])}
+function hush(){talkId++;stopNow?.();stopNow=null;try{synth?.cancel()}catch{} levels()}
+const viaDevice=t=>new Promise(end=>{
   const u=new SpeechSynthesisUtterance(t.replace(/\+/g,'جمع').replace(/×/g,'ضرب').replace(/−/g,'منفی'));
-  u.voice=voice;u.lang=voice.lang;u.rate=.88;u.onstart=()=>{if(ac)mus.gain.value*=.3};u.onend=u.onerror=levels;synth.speak(u);
+  u.voice=voice;u.lang=voice.lang;u.rate=.88;const w=setTimeout(end,1500+t.length*160);
+  stopNow=u.onend=u.onerror=()=>{clearTimeout(w);end()};synth.speak(u);
+});
+async function viaClip(t,id){
+  const buf=await Promise.race([clip(t),new Promise(f=>setTimeout(f,6000))]);
+  if(!buf||id!==talkId)return;
+  await new Promise(end=>{const n=ac.createBufferSource();n.buffer=buf;n.connect(vox);n.onended=end;stopNow=()=>{try{n.stop()}catch{}end()};n.start()});
+}
+// parts: texts, or [text, element to light up while it is read]
+async function talk(...parts){
+  hush();if(!sound||!ac)return;const id=talkId;mus.gain.value*=.3;
+  for(const p of parts){
+    const [t,el]=[].concat(p),has=bank?.lines[t];
+    el?.classList.add('saying');
+    if(has)await viaClip(t,id);else if(voice)await viaDevice(t);
+    el?.classList.remove('saying');
+    if(id!==talkId)return;
+    await new Promise(f=>setTimeout(f,90));if(id!==talkId)return;
+  }
+  levels();
 }
 
 /* ---------- game ---------- */
@@ -428,7 +461,7 @@ function drawSetup(){
   $('rounds').innerHTML=[3,5,8,10].map(n=>`<button data-n="${n}" aria-pressed="${n===S_.rounds}">${n}</button>`).join('');
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S_.mode));
   $('about').textContent=S_.mode==='beast'?'چھپے ہوئے جانور کے بارے میں 5 سوال پوچھو اور بوجھو کہ وہ کون ہے!':'غبارہ پھوڑو، تحفہ کھولو، سوال کا جواب دو اور ستارے جیتو!';
-  store.set('mode',S_.mode);store.set('players',S_.players.map(p=>({n:p.n,a:p.a,s:0})));store.set('rounds',S_.rounds);
+  ahead();store.set('mode',S_.mode);store.set('players',S_.players.map(p=>({n:p.n,a:p.a,s:0})));store.set('rounds',S_.rounds);
 }
 function add(){
   const n=$('name').value.trim(); if(!n)return true;
@@ -449,7 +482,7 @@ function board(){
 }
 function sign(t,s){$('sign').hidden=false;$('title').textContent=t;$('sub').textContent=s;$('title').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}
 function turnStart(){
-  stop();cur=null;paint('#38bdf8');board();$('quiz').hidden=$('boxes').hidden=$('beast').hidden=true;if(S_.mode==='beast')return hunt();$('balloons').hidden=false;
+  stop();cur=null;paint('#38bdf8');board();$('quiz').hidden=$('boxes').hidden=$('beast').hidden=true;if(S_.mode==='beast')return hunt();$('balloons').hidden=false;ahead();preload(...COLOURS.map(c=>c[0]+' رنگ'),...PRAISE,'اچھی کوشش!');
   sign(me().a+' '+me().n+' کی باری',`${S_.round===S_.rounds?'آخری چکر!':'چکر '+S_.round+'، کل '+S_.rounds+'۔'} اپنی پسند کا غبارہ پھوڑو۔`);S.turn();
   $('balloons').innerHTML=COLOURS.map(([n,e,c],i)=>`<button class="bal${i===3?' dark':''}" data-i="${i}" style="animation-delay:-${i*.7}s"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M60 138q-12 20 0 32t-3 20" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M60 6c34 0 52 26 52 56 0 34-28 62-52 72C36 124 8 96 8 62 8 32 26 6 60 6z" fill="${c}"/><path d="M112 62c0 34-28 62-52 72-5-2-10-5-15-8 34-16 56-50 46-108 14 11 21 28 21 44z" fill="#000" opacity=".13"/><path d="M52 143l8-11 8 11z" fill="${c}"/><ellipse cx="34" cy="38" rx="9" ry="16" fill="#fff" opacity=".6" transform="rotate(28 34 38)"/></svg><span>${n}<small>${e}</small></span></button>`).join('');
 }
@@ -460,7 +493,7 @@ $('balloons').onclick=e=>{
   wait(()=>{busy=false;gifts(n)},480);
 };
 function gifts(n){
-  $('balloons').hidden=true;$('boxes').hidden=false;sign('واہ! '+n+' رنگ','اب ایک تحفہ کھولو۔ کسی ایک میں سنہری انعام چھپا ہے!');say(n+' رنگ');
+  $('balloons').hidden=true;$('boxes').hidden=false;sign('واہ! '+n+' رنگ','اب ایک تحفہ کھولو۔ کسی ایک میں سنہری انعام چھپا ہے!');talk(n+' رنگ');
   $('boxes').innerHTML=Array.from({length:10},(_,i)=>{const u=S_.used.includes(i),c=COLOURS[(i*3+1)%8][2];return `<button class="box${u?' open used':''}" data-i="${i}" ${u?'disabled':''} aria-label="تحفہ ${i+1}"><svg viewBox="0 0 100 104"><path d="M10 40h80v54a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="${c}"/><path d="M70 40h20v54a8 8 0 0 1-8 8H70z" fill="#000" opacity=".14"/><g class="lid"><path d="M50 22C30 0 14 10 24 20s20 4 26 2c6 2 16 8 26-2s-6-20-26 2z" fill="#fff" stroke="${c}" stroke-width="3"/><rect x="4" y="22" width="92" height="22" rx="6" fill="${c}"/><rect x="4" y="22" width="92" height="22" rx="6" fill="#fff" opacity=".22"/><rect x="42" y="22" width="16" height="22" fill="#fff"/></g></svg><b class="num">${u?'':i+1}</b></button>`}).join('');
 }
 $('boxes').onclick=e=>{
@@ -475,32 +508,49 @@ function draw(){
   if(!S_[key].length)S_[key]=shuffle(src.map((_,i)=>i));
   S_.since=act?0:S_.since+1; return {act,d:src[S_[key].pop()]};
 }
+let coming=null;
+const linesOf=q=>q.act?[q.d[2]]:[q.d[2],...q.d[3],q.d[4]], beastLines=b=>[b[1],...b.slice(3,8),aboutBeast(b)];
+const aboutBeast=b=>'یہ سب سوال '+b[1].replace(/[اہ]$/,'ے')+' کے بارے میں تھے۔'; // تیندوا → تیندوے کے بارے میں
+// load what the next turn will say
+function ahead(){
+  if(S_.mode==='beast'){if(!S_.beasts.length)S_.beasts=shuffle(BEASTS.map((_,i)=>i));preload(...BEASTS.map(b=>b[1]),...beastLines(BEASTS[S_.beasts.at(-1)]))}
+  else preload(...linesOf(coming??=draw()));
+}
 function ask(gold){
-  const {act,d}=draw();cur={act,d,worth:gold?2:1};done=false;
+  const {act,d}=coming||draw();coming=null;cur={act,d,worth:gold?2:1};done=false;
   $('sign').hidden=$('boxes').hidden=true;$('quiz').hidden=false;$('gold').hidden=!gold;
   $('pic').textContent=d[0];$('tags').textContent=d[1];$('q').innerHTML=ltr(d[2]);$('fb').textContent='';
   $('time').hidden=$('skip').hidden=!act;$('next').hidden=!act;$('ans').innerHTML='';
   if(act){$('next').textContent='کر لیا!';timer(d[3])}
-  else{order=shuffle(d[3]);$('ans').innerHTML=order.map((a,i)=>`<button data-i="${i}">${esc(a)}</button>`).join('')}
-  const s=ANIMAL[d[act?4:5]];s&&s();wait(()=>say(d[2]),s?1300:250);scrollTo({top:0,behavior:'smooth'});
+  else{order=shuffle(d[3]);$('ans').innerHTML=order.map((a,i)=>`<div class="op"><button class="a" data-i="${i}">${esc(a)}</button><button class="hear" data-i="${i}" aria-label="${esc(a)} سنیں">${EAR}</button></div>`).join('')}
+  const s=ANIMAL[d[act?4:5]];s&&s();wait(()=>read(gold),s?1100:60);scrollTo({top:0,behavior:'smooth'});
 }
 $('pic').onclick=()=>{audio();if(cur)(ANIMAL[cur.d[cur.act?4:5]]||S.open)()};
-$('say').onclick=()=>{audio();if(cur)say(cur.d[2])};
+$('say').onclick=()=>{audio();if(cur)read()};
+// question first, then each option, lighting up the one being read
+function read(gold){
+  const ops=cur.act||done?[]:[...$('ans').querySelectorAll('.a')].map((b,i)=>[order[i],b]);
+  return talk(...(gold?['سنہری تحفہ! اس بار دو ستارے!']:[]),[cur.d[2],$('q')],...ops);
+}
 function timer(sec){
   let left=sec;const bar=$('time').firstElementChild;bar.style.transition='none';bar.style.width='100%';bar.offsetWidth;bar.style.transition='';
-  clock=setInterval(()=>{left--;bar.style.width=left/sec*100+'%';if(left>0)S.tick(left<=3);else{clearInterval(clock);S.bell();$('fb').innerHTML='<b>وقت ختم!</b>کیا چیلنج پورا ہوا؟'}},1000);
+  clock=setInterval(()=>{left--;bar.style.width=left/sec*100+'%';if(left>0)S.tick(left<=3);else{clearInterval(clock);S.bell();$('fb').innerHTML='<b>وقت ختم!</b>کیا چیلنج پورا ہوا؟';wait(()=>talk('وقت ختم!','کیا چیلنج پورا ہوا؟'),700)}},1000);
 }
 function award(){me().s+=cur.worth;board();S.right();rain(60)}
-$('ans').onclick=e=>{
-  const b=e.target.closest('button');if(!b||done)return;done=true;audio();clearTimeout(later);hush();
-  const right=cur.d[3][0],ok=order[b.dataset.i]===right,word=ok?pick(PRAISE):'اچھی کوشش!';
-  [...$('ans').children].forEach((x,i)=>{x.disabled=true;if(order[i]===right)x.className='ok';else if(x===b)x.className='no'});
-  ok?award():S.wrong();$('fb').innerHTML=`<b>${word}</b>${ltr(cur.d[4])}`;wait(()=>say(word+' '+cur.d[4]),ok?1300:700);
+$('ans').onclick=async e=>{
+  const h=e.target.closest('.hear');if(h){audio();clearTimeout(later);return talk([order[h.dataset.i],h.previousSibling])}
+  const b=e.target.closest('.a');if(!b||done)return;done=true;audio();clearTimeout(later);
+  // read the chosen option aloud, then judge it
+  const c=cur,right=c.d[3][0],mine=order[b.dataset.i],ok=mine===right,word=ok?pick(PRAISE):'اچھی کوشش!',all=[...$('ans').querySelectorAll('.a')];
+  all.forEach(x=>x.disabled=true);b.classList.add('mine');S.tap();
+  await Promise.race([talk(mine),new Promise(f=>setTimeout(f,3500))]);if(cur!==c)return;
+  b.classList.remove('mine');all.forEach((x,i)=>{if(order[i]===right)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  ok?award():S.wrong();$('fb').innerHTML=`<b>${word}</b>${ltr(c.d[4])}`;wait(()=>talk(word,c.d[4]),ok?750:450);
   $('next').textContent='اگلی باری';$('next').hidden=false;$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest',behavior:'smooth'});
 };
 $('next').onclick=()=>{
   audio();if(!cur)return;
-  if(cur.act&&!done){done=true;clearInterval(clock);clearTimeout(later);hush();award();$('fb').innerHTML=`<b>${pick(PRAISE)}</b>`;$('skip').hidden=$('time').hidden=true;$('next').textContent='اگلی باری';return}
+  if(cur.act&&!done){done=true;clearInterval(clock);clearTimeout(later);hush();award();const w=pick(PRAISE);$('fb').innerHTML=`<b>${w}</b>`;wait(()=>talk(w),1300);$('skip').hidden=$('time').hidden=true;$('next').textContent='اگلی باری';return}
   advance();
 };
 $('skip').onclick=()=>{audio();S.tap();advance()};
@@ -513,7 +563,7 @@ let beast=null,pack=[],asked=[],misses=0,over=false;
 const prize=()=>Math.max(1,(asked.length<3?3:asked.length<5?2:1)-misses);
 function hunt(){
   if(!S_.beasts.length)S_.beasts=shuffle(BEASTS.map((_,i)=>i));
-  beast=BEASTS[S_.beasts.pop()];asked=[];misses=0;over=false;
+  beast=BEASTS[S_.beasts.pop()];preload(...BEASTS.map(b=>b[1]),...beastLines(beast),...ASKS,...PRAISE,'اچھی کوشش!','یہ نہیں! ایک موقع اور ہے۔');asked=[];misses=0;over=false;
   // three look-alikes with the same number of legs where possible, then any
   const o=shuffle(BEASTS.filter(b=>b!==beast)),near=o.filter(b=>b[4]===beast[4]).slice(0,3);
   pack=shuffle([beast,...near,...o.filter(b=>!near.includes(b)).slice(0,5-near.length)]);
@@ -521,32 +571,34 @@ function hunt(){
   paint('#7ed08a');$('bTitle').textContent=me().n+'، بوجھو میں کون ہوں؟';$('hid').className='q';$('hid').textContent='؟';
   $('told').textContent='پہلے ایک سوال چنو۔ کم سوال، زیادہ ستارے!';
   $('who').className='wait';$('who').innerHTML=pack.map((b,i)=>`<button data-i="${i}" disabled><i>${b[0]}</i>${b[1]}</button>`).join('');
-  drawAsks();S.turn();$('bTitle').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});
+  drawAsks();S.turn();wait(()=>talk('بوجھو، میں کون ہوں؟','پہلے ایک سوال چنو۔'),500);$('bTitle').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});
 }
 function drawAsks(){
   $('asks').innerHTML=ASKS.map((q,i)=>asked.includes(i)||over?`<button disabled><small>${q}</small><b>${beast[3+i]}</b></button>`:`<button data-i="${i}">${q}</button>`).join('');
   const n=prize();$('worth').innerHTML=over?'':[0,1,2].map(i=>i<n?STAR:STAR.replace('"star"','"star off"')).join('');
 }
 $('asks').onclick=e=>{
-  const b=e.target.closest('button');if(!b||b.disabled||over)return;audio();
+  const b=e.target.closest('button');if(!b||b.disabled||over||busy)return;audio();
   const i=+b.dataset.i;asked.push(i);S.pop(COLOURS[i][3]);drawAsks();
   $('who').className='';[...$('who').children].forEach(x=>x.disabled=x.className==='no');
   $('told').textContent=asked.length<5?'بوجھ لیا؟ جانور چنو، یا ایک اور سوال پوچھو۔':'پانچوں سوال ہو گئے! اب بتاؤ، یہ کون سا جانور ہے؟';
-  wait(()=>say(ASKS[i]+' '+beast[3+i]),350);
+  wait(()=>talk(ASKS[i],beast[3+i],...(asked.length===5?['اب بتاؤ، یہ کون سا جانور ہے؟']:[])),120);
 };
-$('who').onclick=e=>{
-  const b=e.target.closest('button');if(!b||b.disabled||over)return;audio();
-  if(pack[b.dataset.i]===beast){cur={worth:prize()};award();return reveal(pick(PRAISE))}
+$('who').onclick=async e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||over||busy)return;audio();busy=true;clearTimeout(later);S.tap();
+  const mine=pack[b.dataset.i],target=beast;
+  await Promise.race([talk([mine[1],b]),new Promise(f=>setTimeout(f,3500))]);if(beast!==target||S_.view!=='game')return;busy=false;
+  if(mine===beast){cur={worth:prize()};award();return reveal(pick(PRAISE))}
   misses++;b.disabled=true;b.className='no';S.wrong();
   if(misses>=2)return reveal('اچھی کوشش!');
-  $('told').textContent='یہ نہیں! ایک موقع اور ہے۔'+(asked.length<5?' چاہو تو ایک اور سوال پوچھ لو۔':'');drawAsks();
+  $('told').textContent='یہ نہیں! ایک موقع اور ہے۔'+(asked.length<5?' چاہو تو ایک اور سوال پوچھ لو۔':'');drawAsks();wait(()=>talk('یہ نہیں! ایک موقع اور ہے۔'),700);
 };
 function reveal(word){
-  over=true;drawAsks();$('who').innerHTML='';$('hid').className='';$('hid').textContent=beast[0];
-  const t='یہ سب سوال '+beast[1]+' کے بارے میں تھے۔';
+  over=true;ahead();drawAsks();$('who').innerHTML='';$('hid').className='';$('hid').textContent=beast[0];
+  const t=aboutBeast(beast);
   $('told').innerHTML=`<b>${word} جواب: ${beast[1]} <bdi class="num">${beast[2]}</bdi></b>${t}`;
   $('bNext').parentNode.hidden=false;$('bNext').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});
-  wait(()=>{ANIMAL[beast[8]]?.();wait(()=>say(word+' '+t),1400)},1100);
+  wait(()=>{ANIMAL[beast[8]]?.();wait(()=>talk(word,t),ANIMAL[beast[8]]?1400:100)},1100);
 }
 $('hid').onclick=()=>{if(over){audio();(ANIMAL[beast[8]]||S.open)()}};
 $('bNext').onclick=()=>{audio();if(over)advance()};
@@ -559,7 +611,7 @@ function finish(){
   const col=['','#e8a400','#7d8aa5','#b8683a'],h=[0,130,95,70],t=r.slice(0,3);
   $('podium').innerHTML=(t.length===3?[t[1],t[0],t[2]]:t).map(p=>`<div class="step"><i>${p.a}</i>${esc(p.n)}<br><b class="num">${p.s}</b> ${STAR}<div class="num" style="background:${col[place(p)]};height:${h[place(p)]}px">${place(p)}</div></div>`).join('');
   $('rest').innerHTML=r.slice(3).map(p=>`<span class="pl" style="background:#ece9f7"><i>${p.a}</i>${esc(p.n)}<b class="num">${p.s}</b>${STAR}</span>`).join('');
-  $('win').focus({preventScroll:true});scrollTo(0,0);S.win();rain(120);wait(()=>say($('win').textContent),3000);
+  $('win').focus({preventScroll:true});scrollTo(0,0);S.win();rain(120);wait(()=>talk('کھیل ختم! سب کو شاباش!'),3000);
 }
 $('again').onclick=()=>{audio();begin()};
 $('fresh').onclick=()=>{audio();S.tap();stop();paint('#38bdf8');show('setup');drawSetup()};
