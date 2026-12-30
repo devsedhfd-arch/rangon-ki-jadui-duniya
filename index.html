@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رنگوں کی جادوئی دنیا</title>
+<meta name="claude:search" content="Two Urdu party games for children. In the colour game players take turns popping a coloured balloon, opening a numbered gift box and answering a question or doing a fun activity to win stars. In the animal game they ask five questions about a hidden animal and guess it. With sound effects, music and animal noises. Bright sky, rainbow and hills scene. Also: kids learning game, classroom quiz, colour game, Rangon ki Jadui Duniya.">
+<meta name="theme-color" content="#8fdcff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<style>
+:root{--c:#38bdf8;--ink:#231a4f;--soft:#5a5280;--go:#d6246e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color-scheme:light;color:var(--ink);font:17px/2.1 'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;overflow-x:clip;background:color-mix(in srgb,var(--c) 42%,#fff);transition:background .7s}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+h1,h2,p{margin:0}
+.app{position:relative;max-width:980px;margin:auto;padding:14px 16px 60px}
+.card{background:#fff;border-radius:28px;padding:20px clamp(16px,4vw,34px);box-shadow:0 8px 0 rgba(35,26,79,.16);text-align:center}
+.btn{min-height:52px;padding:4px 26px 8px;border-radius:18px;background:var(--go);color:#fff;font-weight:700;box-shadow:0 6px 0 #971348}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #971348}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #c9c3e4,inset 0 0 0 2px #c9c3e4}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.num{font-family:'Baloo 2',sans-serif;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.cloud{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(70px)}}
+</style>
+<svg id="scene" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <circle cx="835" cy="120" r="58" fill="#ffd84a"/><circle cx="822" cy="108" r="40" fill="#ffe887"/>
+ <g fill="none" stroke-width="26">
+  <circle cx="500" cy="760" r="470" stroke="#f0453f"/><circle cx="500" cy="760" r="444" stroke="#ff8a2b"/><circle cx="500" cy="760" r="418" stroke="#ffd23c"/><circle cx="500" cy="760" r="392" stroke="#3cb96b"/><circle cx="500" cy="760" r="366" stroke="#3b8df0"/><circle cx="500" cy="760" r="340" stroke="#8a56e2"/>
+ </g>
+ <g class="cloud" fill="#fff"><path d="M90 190a38 38 0 0 1 40-38 54 54 0 0 1 100-8 42 42 0 0 1 48 46z"/><path d="M640 250a28 28 0 0 1 30-28 40 40 0 0 1 74-6 32 32 0 0 1 36 34z" opacity=".85"/></g>
+ <path d="M0 640C160 540 330 560 500 640S850 700 1000 590V800H0z" fill="#8fd66a"/>
+ <path d="M0 720C200 620 380 700 560 720S860 640 1000 690V800H0z" fill="#56b54a"/>
+ <path d="M0 770C260 720 420 780 640 760S900 740 1000 760V800H0z" fill="#3b9a40"/>
+ <g><path d="M120 690v-54" stroke="#7a4a22" stroke-width="12"/><circle cx="120" cy="610" r="40" fill="#2f8b3b"/><circle cx="108" cy="598" r="24" fill="#4cac50"/><path d="M890 690v-46" stroke="#7a4a22" stroke-width="11"/><circle cx="890" cy="620" r="34" fill="#2f8b3b"/><circle cx="880" cy="610" r="20" fill="#4cac50"/></g>
+</svg>
+<div class="app">
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+h1{font-size:clamp(23px,5vw,40px);line-height:2;color:#5b1fae;text-shadow:0 0 3px #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 4px 0 #fff}
+.tog{display:flex;gap:8px}
+.tog button{width:48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 rgba(35,26,79,.18)}
+.tog svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tog .x{display:none;stroke:#d6246e}.tog [aria-pressed=false] .x{display:inline}.tog [aria-pressed=false]{background:#ece9f7}
+</style>
+<header>
+ <h1>رنگوں کی جادوئی دنیا</h1>
+ <div class="tog">
+  <button id="tSound" aria-label="آوازیں" title="آوازیں"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M3 3l18 18"/></svg></button>
+  <button id="tMusic" aria-label="موسیقی" title="موسیقی"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
+ </div>
+</header>
+
+<style>
+#setup{max-width:640px;margin:auto}
+#setup h2{font-size:26px}
+#setup p{color:var(--soft)}
+#form{display:flex;gap:10px;margin:12px 0}
+#name{flex:1;height:56px;border:3px solid #c9c3e4;border-radius:18px;padding:0 16px 6px;background:#fff}
+#name:focus{border-color:#5b1fae;outline:0}
+#list{min-height:58px;margin:6px 0 10px}
+.who{display:flex;align-items:center;gap:6px;background:#fff1c2;border-radius:18px;padding:0 14px 0 4px}
+.who i{font:28px/1.3 sans-serif}
+.who button{width:44px;height:44px;background:none;font:700 24px/1 sans-serif;color:#a3154f}
+#rounds{margin:4px 0 20px;gap:8px}
+#rounds button{min-width:52px;height:48px;border-radius:14px;background:#ece9f7;font-size:20px;line-height:1}
+#rounds [aria-pressed=true]{background:#5b1fae;color:#fff}
+#modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+#modes button{padding:8px 8px 14px;border-radius:20px;background:#ece9f7;font-weight:700;font-size:18px}
+#modes i{display:block;font:44px/1.3 sans-serif}
+#modes [aria-pressed=true]{background:#ffd84a;box-shadow:0 6px 0 #c99a00}
+#msg{min-height:36px;color:#a3154f!important;font-weight:700}
+</style>
+<section id="setup" class="card">
+ <h2>کون سا کھیل کھیلنا ہے؟</h2>
+ <div id="modes"><button data-m="colour"><i>🎈</i>رنگ اور تحفے</button><button data-m="beast"><i>🐾</i>جانور بوجھو</button></div>
+ <p id="about"></p>
+ <form id="form"><input id="name" maxlength="22" autocomplete="off" aria-label="کھلاڑی کا نام" placeholder="کھلاڑی کا نام"><button class="btn alt">شامل کریں</button></form>
+ <div id="list" class="row"></div>
+ <p>کتنے چکر کھیلنے ہیں؟</p>
+ <div id="rounds" class="row num"></div>
+ <button class="btn" id="start">کھیل شروع کریں</button>
+ <p id="msg" role="status"></p>
+</section>
+
+<style>
+#board{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:6px 2px 12px;margin-bottom:6px}
+#board::-webkit-scrollbar{display:none}
+#title:focus,#win:focus,#bTitle:focus{outline:0}
+.pl{flex:none;display:flex;align-items:center;gap:8px;background:#ffffffd9;border-radius:18px;padding:2px 12px;font-size:15px}
+.pl i{font:26px/1.3 sans-serif}.pl b{font-size:19px;line-height:1}
+.pl.on{background:#ffd84a;box-shadow:0 5px 0 #c99a00}
+.star{width:20px;height:20px;fill:#f5a800;stroke:#8a5a00;stroke-width:1.2;vertical-align:-3px}
+#sign{max-width:560px;margin:0 auto 16px;padding:8px 20px 14px}
+#sign h2{font-size:clamp(20px,4vw,27px)}#sign p{color:var(--soft);font-size:15px;line-height:1.9}
+#balloons,#boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px;margin:auto}
+#boxes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bal{background:none;padding:0;position:relative;animation:bob 3s ease-in-out infinite alternate}
+.bal svg{display:block;width:100%;max-height:230px}
+.bal span{position:absolute;inset:14% 0 auto;font-weight:700;font-size:clamp(15px,3.2vw,22px);line-height:1.9;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.bal small{display:block;font:600 clamp(13px,2.4vw,16px)/1 'Baloo 2',sans-serif}
+.bal.dark span{color:#3b2a00;text-shadow:none}
+.bal:hover{filter:brightness(1.08)}
+.bal.pop{animation:pop .28s forwards}
+@keyframes bob{to{transform:translateY(-12px)}}
+@keyframes pop{60%{transform:scale(1.25);opacity:1}to{transform:scale(1.6);opacity:0}}
+.box{background:none;padding:0;position:relative}
+.box svg{display:block;width:100%;overflow:visible}
+.box b{position:absolute;inset:auto 0 10%;font-size:clamp(24px,6vw,44px);line-height:1;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.box:not(:disabled):hover{transform:translateY(-5px)}
+.box .lid{transform-origin:90px 40px;transition:transform .35s}
+.box.open .lid{transform:translateY(-26px) rotate(24deg)}
+.box.shake{animation:shake .16s 4}
+.box:disabled{cursor:default}.box.used{opacity:.4}.box.used .lid{display:none}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media(max-width:520px){#boxes{gap:14px 8px}#balloons{gap:4px}}
+</style>
+<section id="game" hidden>
+ <div id="board"></div>
+ <div id="sign" class="card"><h2 id="title" tabindex="-1"></h2><p id="sub"></p></div>
+ <div id="balloons"></div>
+ <div id="boxes" hidden></div>
+
+<style>
+#quiz{max-width:680px;margin:auto;border-top:14px solid var(--c)}
+#pic{background:none;font:92px/1.25 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;animation:bob 1.2s ease-in-out infinite alternate}
+#tags{color:var(--soft);font-size:15px}
+#gold{display:inline-block;background:#ffd84a;border-radius:14px;padding:0 16px;font-weight:700}
+#q{font-size:clamp(20px,4vw,28px);font-weight:700;line-height:2.1;margin:4px 0 12px}
+#ans{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#ans button{min-height:64px;padding:4px 12px 10px;border-radius:18px;background:#eef6ff;box-shadow:0 5px 0 #b9d3ee;font-size:19px}
+#ans button:not(:disabled):hover{background:#dcecff}
+#ans .ok{background:#1f8a4c;color:#fff;box-shadow:0 5px 0 #0f5a2e}
+#ans .no{background:#ffe1d6;box-shadow:0 5px 0 #e8a58d}
+#time{height:26px;border-radius:13px;background:#ece9f7;overflow:hidden;margin:8px 0 14px}
+#time i{display:block;height:100%;width:100%;background:var(--c);transition:width 1s linear}
+#fb{min-height:44px;margin:12px 0;font-size:19px}
+#fb b{display:block;font-size:23px}
+</style>
+ <div id="quiz" class="card" hidden>
+  <button id="pic" aria-label="آواز سنیں"></button>
+  <div id="tags"></div><div id="gold">سنہری تحفہ! اس بار 2 ستارے</div>
+  <div id="q"></div>
+  <div id="time"><i></i></div>
+  <div id="ans"></div>
+  <div id="fb" role="status"></div>
+  <div class="row"><button class="btn alt" id="say">سوال سنو</button><button class="btn alt" id="skip">اگلی بار سہی</button><button class="btn" id="next"></button></div>
+ </div>
+
+<style>
+#beast{max-width:760px;margin:auto;border-top:14px solid #1f9d57}
+#beast h2{font-size:clamp(20px,4vw,27px)}
+#hid{font:84px/1.25 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;background:none}
+#hid.q{width:104px;height:104px;margin:6px 0;border-radius:50%;background:#1f9d57;color:#fff;font:800 68px/1 'Baloo 2',sans-serif}
+#worth .star{width:28px;height:28px}#worth .off{fill:#ddd8ec;stroke:#b5aed0}
+#beast p{color:var(--soft)}
+#asks{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr));margin:10px 0 16px}
+#asks button{min-height:112px;padding:6px 8px 12px;border-radius:18px;background:#5b1fae;color:#fff;box-shadow:0 5px 0 #3b0f78;font-size:16px;line-height:2}
+#asks button:disabled{background:#fff1c2;color:var(--ink);box-shadow:0 5px 0 #e3cd82;cursor:default}
+#asks small{display:block;font-size:14px;color:var(--soft)}
+#asks b{display:block}
+#who{display:grid;gap:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#who button{padding:4px 4px 12px;border-radius:18px;background:#eef6ff;box-shadow:0 5px 0 #b9d3ee;font-size:16px;line-height:1.9}
+#who i{display:block;font:48px/1.35 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+#who .no{opacity:.35}#who.wait{opacity:.5}
+#told{min-height:40px;font-size:19px}#told b{display:block;font-size:25px}
+@media(max-width:620px){#asks{grid-template-columns:1fr}#asks button{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;padding:2px 14px 8px}#asks button:not(:disabled){justify-content:center}#asks small{flex:none}#asks b{text-align:end}#who{grid-template-columns:repeat(3,minmax(0,1fr))}#hid{font-size:64px}#hid.q{width:72px;height:72px;font-size:46px}}
+</style>
+ <div id="beast" class="card" hidden>
+  <h2 id="bTitle" tabindex="-1"></h2>
+  <button id="hid" aria-label="جانور کی آواز"></button>
+  <div id="worth"></div>
+  <div id="told" role="status"></div>
+  <div id="asks"></div>
+  <div id="who"></div>
+  <p class="row" style="margin-top:16px"><button class="btn" id="bNext">اگلی باری</button></p>
+ </div>
+ <p class="row" style="margin-top:26px"><button class="btn alt" id="quit">کھیل ختم کریں</button></p>
+</section>
+
+<style>
+#end{max-width:680px;margin:auto}
+#end h2{font-size:clamp(24px,5vw,34px)}
+#podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0}
+.step{flex:1;max-width:170px}.step i{font:60px/1.3 sans-serif;display:block}
+.step div{border-radius:16px 16px 0 0;color:#fff;font-size:44px;line-height:1;padding-top:16px}
+#rest{margin-bottom:20px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#fx i{position:absolute;width:12px;height:18px;border-radius:4px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(700deg);opacity:0}}
+</style>
+<section id="end" class="card" hidden>
+ <h2 id="win" tabindex="-1"></h2>
+ <div id="podium"></div><div id="rest" class="row"></div>
+ <div class="row"><button class="btn" id="again">دوبارہ کھیلیں</button><button class="btn alt" id="fresh">کھلاڑی بدلیں</button></div>
+</section>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<style>
+/* phones: whole turn on one screen, thumb-sized buttons */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+@media(hover:none){.bal:hover{filter:none}.box:not(:disabled):hover{transform:none}#ans button:not(:disabled):not(.ok):not(.no):hover{background:#eef6ff}#ans button:active,#who button:active,#asks button:active,.bal:active{filter:brightness(.92)}}
+@media(max-width:620px),(max-height:480px){
+ .app{padding:8px 10px 24px}
+ header{margin-bottom:8px}
+ .card{border-radius:22px;padding:10px 12px 14px}
+ .tog{gap:6px}.tog button{width:44px;height:44px;border-radius:14px}
+ body[data-v=game] h1{display:none}
+ body[data-v=game] header{position:absolute;top:8px;left:10px;margin:0}
+ #board{margin:0 0 6px 102px;padding:0 0 6px;min-height:50px;align-items:center;gap:6px}
+ .pl{padding:0 10px;gap:5px;font-size:14px;line-height:2}.pl i{font-size:22px}.pl.on{box-shadow:0 4px 0 #c99a00}
+ #sign{margin-bottom:12px;padding:2px 14px 8px}
+ #game>.row{margin-top:16px!important}
+ #setup .btn{width:100%}#setup #form .btn{width:auto;padding-inline:16px}
+ #rounds{margin-bottom:12px}#rounds button{flex:1}
+ #modes{margin:4px 0}#modes i{font-size:36px;line-height:1.2}#modes button{font-size:16px;padding:6px 4px 10px}
+ #setup h2{font-size:22px}#setup p{font-size:15px;line-height:1.9}#list{gap:6px;min-height:48px}
+ #pic{font-size:62px;line-height:1.2;padding:0}#tags{font-size:14px;line-height:1.7}
+ #q{margin:0 0 8px;line-height:2}#ans{gap:10px}#ans button{min-height:54px;padding:0 10px 8px}
+ #fb{margin:8px 0;font-size:17px;min-height:36px}#fb b{font-size:20px}
+ #quiz .row .btn,#beast .row .btn{flex:1 1 120px;padding-inline:10px}
+ #beast{position:relative}
+ #beast h2{text-align:start;font-size:19px;padding-inline-end:84px}
+ #hid.q{display:none}
+ #worth{position:absolute;top:14px;left:12px;line-height:1.4}#worth .star{width:24px;height:24px}
+ #told{font-size:15px;line-height:1.9;min-height:32px}#told b{font-size:21px;line-height:2}
+ #asks{gap:7px;margin:4px 0 10px}#asks button{min-height:44px;border-radius:14px;padding:0 12px 5px;font-size:15px;line-height:1.9;box-shadow:0 3px 0 #3b0f78}#asks button:disabled{box-shadow:0 3px 0 #e3cd82}
+ #who{gap:8px}#who button{border-radius:14px;padding:2px 2px 7px;font-size:15px;line-height:1.7;box-shadow:0 4px 0 #b9d3ee}#who i{font-size:38px;line-height:1.25}
+}
+@media(max-width:620px) and (min-height:600px){.bal svg{height:min(25vh,190px)}#balloons{gap:10px 2px}#boxes{gap:22px 8px}}
+/* phone held sideways */
+@media(max-height:480px) and (min-width:621px){
+ .bal svg{height:34vh}#balloons{grid-template-columns:repeat(8,minmax(0,1fr))}.bal span{font-size:14px;inset-block-start:8%}.bal small{font-size:13px}
+ #boxes{grid-template-columns:repeat(10,minmax(0,1fr))}.box b{font-size:24px}
+ #asks button{min-height:70px}#who{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+</style>
+
+<script>
+{
+const $=id=>document.getElementById(id), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const STAR='<svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg>';
+
+/* ---------- content: edit or add questions here ---------- */
+// name, English, colour, musical note (Hz)
+const COLOURS=[['لال','Red','#ef3e3e',262],['نیلا','Blue','#2f7bf0',294],['سبز','Green','#1f9d57',330],['پیلا','Yellow','#ffce2e',392],['گلابی','Pink','#f0509b',440],['جامنی','Purple','#8450e0',523],['نارنجی','Orange','#fb7c1e',587],['فیروزی','Turquoise','#0fa3a0',659]];
+const AVATARS=['🦁','🐼','🐱','🐰','🦊','🐸','🐯','🐵','🐨','🐧','🦄','🐢'];
+// quiz: picture, subject, question, [correct answer FIRST, wrong, wrong], fact, animal sound
+const QUIZ=[
+['🦁','جانور','شیر کو جنگل کا بادشاہ کیوں کہتے ہیں؟',['طاقت اور رعب کی وجہ سے','درخت پر رہنے کی وجہ سے','گھاس کھانے کی وجہ سے'],'شیر اپنی طاقت اور رعب کی وجہ سے بادشاہ کہلاتا ہے۔','lion'],
+['🐼','جنرل نالج','پانڈا کس ملک کا جانور ہے؟',['چین','پاکستان','مصر'],'جنگلی پانڈے صرف چین میں پائے جاتے ہیں۔'],
+['🐱','انگلش','انگریزی میں بلی کو کیا کہتے ہیں؟',['Cat','Dog','Cow'],'بلی کو Cat کہتے ہیں۔','cat'],
+['🐘','جانور','ہاتھی کی لمبی ناک کو کیا کہتے ہیں؟',['سونڈ','دم','چونچ'],'ہاتھی کی لمبی ناک سونڈ کہلاتی ہے۔','elephant'],
+['🧮','ریاضی','7 + 5 کتنے ہوتے ہیں؟',['12','11','13'],'7 + 5 برابر ہے 12 کے۔'],
+['🧙','ریاضی','2 × 4 کتنے ہوتے ہیں؟',['8','6','10'],'2 × 4 برابر ہے 8 کے۔'],
+['🍎','ریاضی','10 − 4 کتنے بچتے ہیں؟',['6','5','7'],'10 − 4 برابر ہے 6 کے۔'],
+['🔢','ریاضی','10 سے پہلے کون سا نمبر آتا ہے؟',['9','11','8'],'10 سے پہلے 9 آتا ہے۔'],
+['📐','ریاضی','مثلث کے کتنے کونے ہوتے ہیں؟',['3','4','5'],'مثلث کے تین کونے اور تین ضلعے ہوتے ہیں۔'],
+['🍕','ریاضی','20 کا آدھا کتنا ہوتا ہے؟',['10','5','15'],'20 کا آدھا 10 ہوتا ہے۔'],
+['⌨️','کمپیوٹر','کمپیوٹر پر لکھنے کے لیے کیا استعمال ہوتا ہے؟',['کی بورڈ','چمچ','پنکھا'],'ہم کی بورڈ سے لکھتے ہیں۔'],
+['🖥️','کمپیوٹر','کمپیوٹر کی اسکرین کو کیا کہتے ہیں؟',['مانیٹر','اسپیکر','ماؤس'],'اسکرین کو مانیٹر کہتے ہیں۔'],
+['🖱️','کمپیوٹر','اسکرین پر تیر کو کس سے ہلاتے ہیں؟',['ماؤس','پرنٹر','اسپیکر'],'ماؤس سے اسکرین کا تیر حرکت کرتا ہے۔'],
+['🌱','سائنس','پودوں کو بڑھنے کے لیے کیا چاہیے؟',['پانی اور روشنی','کھلونے','ٹافیاں'],'پودوں کو پانی، ہوا اور روشنی چاہیے۔'],
+['🦋','سائنس','تتلی کے کتنے پر ہوتے ہیں؟',['4','2','8'],'تتلی کے چار پر ہوتے ہیں، ہر طرف دو۔'],
+['🕷️','سائنس','مکڑی کی کتنی ٹانگیں ہوتی ہیں؟',['8','6','4'],'مکڑی کی آٹھ ٹانگیں ہوتی ہیں۔'],
+['🐝','سائنس','شہد کون بناتی ہے؟',['شہد کی مکھی','تتلی','چیونٹی'],'شہد کی مکھیاں پھولوں کے رس سے شہد بناتی ہیں۔','bee'],
+['☀️','سائنس','دن کے وقت روشنی کہاں سے آتی ہے؟',['سورج','چاند','بادل'],'سورج ہمیں روشنی اور حرارت دیتا ہے۔'],
+['🧊','سائنس','برف پگھل کر کیا بنتی ہے؟',['پانی','دودھ','ریت'],'برف جما ہوا پانی ہے، پگھل کر پھر پانی بن جاتی ہے۔'],
+['🌈','رنگ','قوسِ قزح میں کتنے رنگ مانے جاتے ہیں؟',['7','5','3'],'قوسِ قزح کے سات رنگ مانے جاتے ہیں۔'],
+['🎨','رنگ','نیلا اور پیلا رنگ ملائیں تو کیا بنتا ہے؟',['سبز','لال','جامنی'],'نیلا اور پیلا مل کر سبز بنتا ہے۔'],
+['🖌️','رنگ','لال اور پیلا رنگ ملائیں تو کیا بنتا ہے؟',['نارنجی','نیلا','سبز'],'لال اور پیلا مل کر نارنجی بنتا ہے۔'],
+['🖍️','رنگ','لال اور سفید رنگ ملائیں تو کیا بنتا ہے؟',['گلابی','کالا','سبز'],'لال میں سفید ملائیں تو گلابی بنتا ہے۔'],
+['🍌','رنگ','پکے ہوئے کیلے کا رنگ کیسا ہوتا ہے؟',['پیلا','نیلا','جامنی'],'پکا ہوا کیلا پیلا ہوتا ہے۔'],
+['🤝','اچھے اخلاق','دوست کی پنسل گر جائے تو کیا کریں؟',['اٹھا کر دیں','ہنسیں','چھپا لیں'],'دوسروں کی مدد کرنا اچھی عادت ہے۔'],
+['🧹','اچھے اخلاق','کچرا کہاں پھینکنا چاہیے؟',['کوڑے دان میں','زمین پر','پانی میں'],'کچرا ہمیشہ کوڑے دان میں ڈالیں۔'],
+['🚦','اچھے اخلاق','سڑک پار کرنے سے پہلے کیا کریں؟',['دونوں طرف دیکھیں','آنکھیں بند کریں','دوڑ لگائیں'],'بڑوں کے ساتھ، دونوں طرف دیکھ کر سڑک پار کریں۔'],
+['💖','اچھے اخلاق','کوئی اداس ہو تو کیا کریں؟',['تسلی دیں','تنگ کریں','مذاق اڑائیں'],'دوسروں کا خیال رکھنا بہت اچھی بات ہے۔'],
+['🕌','اسلامیات','السلام علیکم کا جواب کیا ہے؟',['وعلیکم السلام','خدا حافظ','شکریہ'],'سلام کا جواب وعلیکم السلام ہے۔'],
+['📖','اسلامیات','مسلمان دن میں کتنی فرض نمازیں پڑھتے ہیں؟',['5','3','7'],'دن میں پانچ نمازیں فرض ہیں۔'],
+['🌙','اسلامیات','روزے کس مہینے میں فرض ہیں؟',['رمضان','محرم','رجب'],'رمضان کے روزے فرض ہیں۔'],
+['🐢','جانور','کون سا جانور آہستہ چلتا ہے؟',['کچھوا','خرگوش','گھوڑا'],'کچھوا بہت آہستہ چلتا ہے۔'],
+['🐧','جانور','کون سا پرندہ اڑ نہیں سکتا؟',['پینگوئن','کبوتر','طوطا'],'پینگوئن اڑتا نہیں، مگر تیرتا بہت تیز ہے۔'],
+['🐶','انگلش','انگریزی میں کتے کو کیا کہتے ہیں؟',['Dog','Cow','Hen'],'کتے کو Dog کہتے ہیں۔','dog'],
+['🍏','انگلش','Apple کا اردو میں کیا مطلب ہے؟',['سیب','آم','انگور'],'Apple کا مطلب ہے سیب۔'],
+['🔤','انگلش','انگریزی میں کتنے حروف ہیں؟',['26','20','36'],'انگریزی میں 26 حروف ہیں۔'],
+['🌍','جنرل نالج','ہم کس سیارے پر رہتے ہیں؟',['زمین','مریخ','زحل'],'ہمارا گھر سیارہ زمین ہے۔'],
+['🇵🇰','پاکستان','پاکستان کا دارالحکومت کون سا ہے؟',['اسلام آباد','لاہور','کراچی'],'پاکستان کا دارالحکومت اسلام آباد ہے۔'],
+['🐐','پاکستان','پاکستان کا قومی جانور کون سا ہے؟',['مارخور','اونٹ','بکری'],'مارخور پاکستان کا قومی جانور ہے۔'],
+['✍️','پاکستان','ہمارے قومی شاعر کون ہیں؟',['علامہ اقبال','مرزا غالب','میر تقی میر'],'علامہ محمد اقبال ہمارے قومی شاعر ہیں۔'],
+['📅','جنرل نالج','ایک ہفتے میں کتنے دن ہوتے ہیں؟',['7','5','10'],'ایک ہفتے میں سات دن ہوتے ہیں۔']];
+// activity: picture, subject, task, seconds, animal sound
+const PLAY=[
+['🐒','فوری چیلنج','جلدی سے تین پھلوں کے نام بتاؤ!',10,'monkey'],
+['🐸','آواز نکالو','مینڈک کی طرح ٹر ٹر کر کے دکھاؤ!',10,'frog'],
+['🦆','بطخ واک','بطخ کی طرح چلو اور اس کی آواز نکالو!',15,'duck'],
+['🦁','آواز نکالو','شیر کی طرح دھاڑ کر دکھاؤ!',10,'lion'],
+['🕵️','جاسوسی مشن','آس پاس کوئی گول چیز ڈھونڈو اور نام بتاؤ!',20],
+['👑','شاہی فرمان','کسی ایک دوست کی اچھی بات بتاؤ۔',20],
+['🎭','اداکاری','بغیر بولے خوشی کا اظہار کر کے دکھاؤ!',15],
+['🧠','ذہن آزماؤ','اپنے نام کے پہلے حرف سے کوئی ایک چیز بتاؤ۔',20],
+['🎤','فنکار بنو','اپنی پسند کی نظم کا چھوٹا سا حصہ سناؤ۔',30],
+['🦩','توازن','ایک ٹانگ پر کھڑے ہو جاؤ، وقت ختم ہونے تک!',10],
+['🗿','بت بنو','بالکل نہ ہلو، بت بن جاؤ!',10]];
+// animal game: picture, Urdu, English, then the answers to ASKS in order, animal sound
+const ASKS=['کیا کھاتا ہے؟','کتنی ٹانگیں ہیں؟','رنگ کیسا ہے؟','کیا شکار کرتا ہے؟','خاص بات کیا ہے؟'];
+const BEASTS=[
+['🐆','تیندوا','Leopard','گوشت','4','پیلا، کالے دھبوں والا','ہاں، چھپ کر','شکار کو درخت پر لے جاتا ہے'],
+['🦁','ببر شیر','Lion','گوشت','4','سنہرا بھورا','ہاں، مل کر','نر کی گردن پر گھنے بال','lion'],
+['🐅','باگھ','Tiger','گوشت','4','نارنجی، کالی دھاریاں','ہاں، اکیلے','تیرنا پسند کرتا ہے'],
+['🐘','ہاتھی','Elephant','گھاس، پتے اور پھل','4','سرمئی','نہیں','لمبی سونڈ','elephant'],
+['🦒','زرافہ','Giraffe','درختوں کے پتے','4','پیلا، بھورے دھبے','نہیں','سب سے لمبی گردن'],
+['🦓','زیبرا','Zebra','گھاس','4','سفید، کالی دھاریاں','نہیں','گھوڑے جیسا دکھتا ہے'],
+['🐫','اونٹ','Camel','کانٹے دار جھاڑیاں','4','بھورا','نہیں','صحرا کا جہاز کہلاتا ہے'],
+['🐼','پانڈا','Panda','بانس','4','سفید اور کالا','نہیں','آنکھوں کے گرد کالے دائرے'],
+['🐰','خرگوش','Rabbit','گھاس اور سبزیاں','4','سفید، بھورا یا کالا','نہیں','لمبے کان، اچھل کر چلنا'],
+['🐱','بلی','Cat','گوشت اور مچھلی','4','کئی رنگوں میں','ہاں، چوہوں کا','میاؤں میاؤں کی آواز','cat'],
+['🐶','کتا','Dog','گوشت اور روٹی','4','کئی رنگوں میں','کبھی کبھی','گھر کی رکھوالی','dog'],
+['🐄','گائے','Cow','گھاس اور چارہ','4','سفید، بھورا یا کالا','نہیں','ہمیں دودھ ملتا ہے'],
+['🐒','بندر','Monkey','پھل اور پتے','2، اور 2 ہاتھ','بھورا','زیادہ تر نہیں','درختوں پر جھولتا ہے','monkey'],
+['🐍','سانپ','Snake','چوہے اور انڈے','ایک بھی نہیں','سبز، بھورا یا کالا','ہاں','رینگ کر چلتا ہے'],
+['🐧','پینگوئن','Penguin','مچھلی','2','کالا اور سفید','ہاں، سمندر میں','پرندہ ہے مگر اڑتا نہیں'],
+['🦅','عقاب','Eagle','گوشت','2','بھورا','ہاں، پنجوں سے','بہت تیز نظر، اونچی اڑان'],
+['🦜','طوطا','Parrot','پھل اور بیج','2','سبز اور کئی رنگ','نہیں','بولی کی نقل اتارتا ہے'],
+['🐸','مینڈک','Frog','کیڑے مکوڑے','4','اکثر سبز','ہاں، لمبی زبان سے','ٹر ٹر کی آواز','frog'],
+['🐊','مگرمچھ','Crocodile','گوشت','4','گہرا سبز یا بھورا','ہاں، پانی میں چھپ کر','بہت مضبوط جبڑے'],
+['🐢','کچھوا','Turtle','پتے اور سبزیاں','4','سبز یا بھورا','زیادہ تر نہیں','پیٹھ پر سخت خول'],
+['🦈','شارک','Shark','مچھلیاں','ایک بھی نہیں','سرمئی','ہاں، سمندر میں','نوکیلے دانتوں کی قطاریں'],
+['🦆','بطخ','Duck','دانے اور کیڑے','2','سفید یا بھورا','صرف چھوٹے کیڑوں کا','پانی میں تیرنا، قیں قیں','duck'],
+['🐝','شہد کی مکھی','Bee','پھولوں کا رس','6','پیلا اور کالا','نہیں','شہد بناتی ہے','bee']];
+const PRAISE=['شاباش!','زبردست!','بہت خوب!','کمال کر دیا!','واہ واہ!'];
+
+/* ---------- sound: everything is synthesised, no files ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('rjd-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rjd-'+k,JSON.stringify(v))}catch{}}};
+let sound=store.get('sound',true), music=store.get('music',true), ac, sfx, mus, noiseBuf;
+function audio(){
+  if(!ac){
+    const A=window.AudioContext||window.webkitAudioContext; if(!A)return null;
+    ac=new A(); const comp=ac.createDynamicsCompressor(); comp.connect(ac.destination);
+    sfx=ac.createGain(); mus=ac.createGain(); sfx.connect(comp); mus.connect(comp);
+    noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    levels();
+  }
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  return ac;
+}
+function levels(){ if(ac){sfx.gain.value=sound?.9:0; mus.gain.value=music?.16:0} }
+// f: one frequency or a list to glide through; am: growl rate; lp/bp: filters
+function tone(f,at=0,dur=.2,{type='sine',vol=.3,am=0,lp=0,bp=0,out=sfx,noise=0}={}){
+  if(!ac)return; const t=ac.currentTime+at, g=ac.createGain(), src=noise?ac.createBufferSource():ac.createOscillator();
+  if(noise){src.buffer=noiseBuf;src.loop=true}
+  else{src.type=type;const fs=[].concat(f);src.frequency.setValueAtTime(fs[0],t);fs.slice(1).forEach((x,i)=>src.frequency.linearRampToValueAtTime(x,t+dur*(i+1)/(fs.length-1)))}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.02,dur/4));g.gain.setValueAtTime(vol,t+dur*.4);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  let n=src; if(lp||bp){const q=ac.createBiquadFilter();q.type=lp?'lowpass':'bandpass';q.frequency.value=lp||bp;q.Q.value=lp?1:2.5;n.connect(q);n=q}
+  if(am){const m=ac.createGain(),l=ac.createOscillator(),d=ac.createGain();m.gain.value=.5;d.gain.value=.5;l.type='square';l.frequency.value=am;l.connect(d).connect(m.gain);l.start(t);l.stop(t+dur);n.connect(m);n=m}
+  n.connect(g).connect(out);src.start(t);src.stop(t+dur+.02);
+}
+const S={
+  tap(){buzz(12);tone([500,750],0,.09,{vol:.2})},
+  pop(f){buzz(25);tone(0,0,.09,{noise:1,vol:.6,lp:2600});tone([f*2,f],.02,.12,{type:'triangle',vol:.4});tone(f,.14,.5,{type:'triangle'});tone(f*1.5,.24,.5,{vol:.2})},
+  roll(){for(let i=0;i<12;i++)tone(0,i*.05,.05,{noise:1,vol:.2+i*.05,bp:900})},
+  open(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.06,.3,{type:'triangle',vol:.22}))},
+  gold(){buzz([30,40,30,40,60]);[784,988,1175,1568,1976,2349].forEach((f,i)=>tone(f,i*.07,.5,{vol:.2}))},
+  right(){buzz([40,50,80]);[523,659,784].forEach((f,i)=>tone(f,i*.1,.18,{type:'triangle',vol:.35}));[1047,784,1319].forEach(f=>tone(f,.32,.6,{type:'triangle',vol:.2}));clap(.35,.9)},
+  wrong(){buzz(160);tone([330,300],0,.22,{type:'triangle',vol:.3});tone([262,220],.24,.4,{type:'triangle',vol:.3})},
+  tick(hi){tone(hi?1200:850,0,.05,{type:'square',vol:.09})},
+  bell(){tone(1047,0,.9);tone(1568,.02,.7,{vol:.15})},
+  turn(){tone(392,0,.12,{type:'triangle'});tone(587,.12,.22,{type:'triangle'})},
+  win(){[[523,0],[523,.15],[523,.3],[698,.45],[880,.75],[784,.95],[880,1.1],[1047,1.3]].forEach(([f,t])=>{tone(f,t,.3,{type:'sawtooth',vol:.14,lp:2600});tone(f/2,t,.3,{type:'triangle',vol:.2})});[1047,1319,1568].forEach(f=>tone(f,1.6,1.1,{type:'triangle',vol:.16}));clap(1.3,2.2)}
+};
+function clap(at,len){for(let i=0;i<len*26;i++)tone(0,at+Math.random()*len,.05,{noise:1,vol:.05+Math.random()*.12,bp:900+rnd(1100)})}
+const ANIMAL={
+  lion(){tone([95,150,125,60],0,1.4,{type:'sawtooth',am:27,lp:750,vol:.75});tone(0,.05,1.2,{noise:1,lp:500,vol:.3})},
+  cat(){tone([520,900,820,480],0,.75,{type:'sawtooth',bp:1300,vol:.5})},
+  dog(){[0,.32].forEach(t=>{tone([330,520,190],t,.17,{type:'sawtooth',lp:1300,vol:.6});tone(0,t,.08,{noise:1,bp:900,vol:.3})})},
+  elephant(){tone([330,720,790,640,420],0,1.1,{type:'sawtooth',bp:1100,am:48,vol:.7})},
+  bee(){tone([215,245,205,250,220],0,1.5,{type:'sawtooth',lp:1200,vol:.25});tone([219,240,209,255,223],0,1.5,{type:'sawtooth',lp:1200,vol:.2})},
+  frog(){[0,.45,.9].forEach(t=>tone([130,190],t,.32,{type:'square',am:34,bp:700,vol:.7}))},
+  duck(){[0,.26,.52].forEach(t=>tone([330,270],t,.19,{type:'sawtooth',bp:1250,am:58,vol:.75}))},
+  monkey(){[0,.2,.4,.6,.8].forEach((t,i)=>tone([430+i*50,820+i*60,560],t,.16,{vol:.35}))}
+};
+// background tune, scheduled slightly ahead of time
+const TUNE=[523,0,659,784,880,784,659,0,587,0,698,880,784,659,587,0,523,659,784,1047,880,0,784,659,698,659,587,494,523,0,0,0], BASS=[262,220,294,196,262,220,175,262];
+let beat=0,due=0;
+setInterval(()=>{
+  if(!ac||!music||document.hidden||S_.view!=='game'){due=0;return}
+  if(due<ac.currentTime)due=ac.currentTime+.08;
+  while(due<ac.currentTime+.6){const at=due-ac.currentTime,n=TUNE[beat%32];
+    if(n)tone(n,at,.3,{type:'triangle',vol:.45,out:mus}); if(beat%4===0)tone(BASS[beat/4%8]/2,at,.55,{vol:.7,out:mus}); if(beat%4===2)tone(BASS[(beat-2)/4%8]*.75,at,.3,{vol:.4,out:mus});
+    beat++;due+=.27}
+},200);
+// Urdu speech, only on devices that have an Urdu voice
+let voice=null; const synth=window.speechSynthesis;
+const findVoice=()=>{voice=synth?.getVoices().find(v=>/^ur/i.test(v.lang))||null;$('say').hidden=!voice};
+try{findVoice();synth?.addEventListener?.('voiceschanged',findVoice)}catch{}
+function hush(){try{synth?.cancel()}catch{} levels()}
+function say(t){
+  if(!voice||!sound)return; hush();
+  const u=new SpeechSynthesisUtterance(t.replace(/\+/g,'جمع').replace(/×/g,'ضرب').replace(/−/g,'منفی'));
+  u.voice=voice;u.lang=voice.lang;u.rate=.88;u.onstart=()=>{if(ac)mus.gain.value*=.3};u.onend=u.onerror=levels;synth.speak(u);
+}
+
+/* ---------- game ---------- */
+// S_ is plain data, so the game can be put back after a reload
+let S_={view:'setup',mode:store.get('mode','colour'),beasts:[],players:store.get('players',[]),rounds:store.get('rounds',3),turn:0,round:1,used:[],gold:rnd(10),quiz:[],play:[],since:0};
+let cur=null,order=[],done=false,busy=false,clock=0,later=0;
+const wait=(f,ms)=>{clearTimeout(later);later=setTimeout(f,ms)};
+const ltr=s=>esc(s).replace(/\d+ [+×−] \d+/g,'<bdi dir="ltr">$&</bdi>');
+const me=()=>S_.players[S_.turn];
+const paint=c=>document.body.style.setProperty('--c',c);
+const buzz=p=>{try{sound&&navigator.vibrate?.(p)}catch{}};
+function show(v){S_.view=v;document.body.dataset.v=v;['setup','game','end'].forEach(x=>$(x).hidden=x!==v)}
+function stop(){clearInterval(clock);clearTimeout(later);hush();busy=false}
+
+function drawSetup(){
+  $('list').innerHTML=S_.players.map((p,i)=>`<span class="who"><i>${p.a}</i>${esc(p.n)}<button data-i="${i}" aria-label="${esc(p.n)} کو نکالیں">×</button></span>`).join('');
+  $('rounds').innerHTML=[3,5,8,10].map(n=>`<button data-n="${n}" aria-pressed="${n===S_.rounds}">${n}</button>`).join('');
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S_.mode));
+  $('about').textContent=S_.mode==='beast'?'چھپے ہوئے جانور کے بارے میں 5 سوال پوچھو اور بوجھو کہ وہ کون ہے!':'غبارہ پھوڑو، تحفہ کھولو، سوال کا جواب دو اور ستارے جیتو!';
+  store.set('mode',S_.mode);store.set('players',S_.players.map(p=>({n:p.n,a:p.a,s:0})));store.set('rounds',S_.rounds);
+}
+function add(){
+  const n=$('name').value.trim(); if(!n)return true;
+  if(S_.players.length>=12){$('msg').textContent='زیادہ سے زیادہ 12 کھلاڑی کھیل سکتے ہیں۔';return false}
+  S_.players.push({n,a:AVATARS.find(a=>!S_.players.some(p=>p.a===a)),s:0});
+  $('name').value='';$('msg').textContent='';drawSetup();return true;
+}
+$('form').onsubmit=e=>{e.preventDefault();audio();S.tap();add();$('name').focus()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){audio();S.tap();S_.players.splice(+b.dataset.i,1);drawSetup()}};
+$('modes').onclick=e=>{const b=e.target.closest('button');if(b){audio();S.tap();S_.mode=b.dataset.m;drawSetup()}};
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(b){audio();S.tap();S_.rounds=+b.dataset.n;drawSetup()}};
+$('start').onclick=()=>{audio();if(!add())return;if(!S_.players.length){S.wrong();$('msg').textContent='پہلے کم از کم ایک نام شامل کریں۔';$('name').focus();return}begin()};
+function begin(){Object.assign(S_,{turn:0,round:1,used:[],gold:rnd(10),since:0});S_.players.forEach(p=>p.s=0);show('game');turnStart()}
+
+function board(){
+  $('board').innerHTML=S_.players.map((p,i)=>`<div class="pl${i===S_.turn?' on':''}"><i>${p.a}</i>${esc(p.n)}<b class="num">${p.s}</b>${STAR}</div>`).join('');
+  const b=$('board'),on=b.children[S_.turn];if(on)b.scrollLeft+=on.getBoundingClientRect().left-b.getBoundingClientRect().left-(b.clientWidth-on.offsetWidth)/2;
+}
+function sign(t,s){$('sign').hidden=false;$('title').textContent=t;$('sub').textContent=s;$('title').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}
+function turnStart(){
+  stop();cur=null;paint('#38bdf8');board();$('quiz').hidden=$('boxes').hidden=$('beast').hidden=true;if(S_.mode==='beast')return hunt();$('balloons').hidden=false;
+  sign(me().a+' '+me().n+' کی باری',`${S_.round===S_.rounds?'آخری چکر!':'چکر '+S_.round+'، کل '+S_.rounds+'۔'} اپنی پسند کا غبارہ پھوڑو۔`);S.turn();
+  $('balloons').innerHTML=COLOURS.map(([n,e,c],i)=>`<button class="bal${i===3?' dark':''}" data-i="${i}" style="animation-delay:-${i*.7}s"><svg viewBox="0 0 120 190" aria-hidden="true"><path d="M60 138q-12 20 0 32t-3 20" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M60 6c34 0 52 26 52 56 0 34-28 62-52 72C36 124 8 96 8 62 8 32 26 6 60 6z" fill="${c}"/><path d="M112 62c0 34-28 62-52 72-5-2-10-5-15-8 34-16 56-50 46-108 14 11 21 28 21 44z" fill="#000" opacity=".13"/><path d="M52 143l8-11 8 11z" fill="${c}"/><ellipse cx="34" cy="38" rx="9" ry="16" fill="#fff" opacity=".6" transform="rotate(28 34 38)"/></svg><span>${n}<small>${e}</small></span></button>`).join('');
+}
+$('balloons').onclick=e=>{
+  const b=e.target.closest('.bal');if(!b||busy)return;busy=true;audio();
+  const [n,en,c,f]=COLOURS[b.dataset.i],r=b.getBoundingClientRect();
+  S.pop(f);b.classList.add('pop');burst(r.left+r.width/2,r.top+r.height*.35,[c,'#fff']);paint(c);
+  wait(()=>{busy=false;gifts(n)},480);
+};
+function gifts(n){
+  $('balloons').hidden=true;$('boxes').hidden=false;sign('واہ! '+n+' رنگ','اب ایک تحفہ کھولو۔ کسی ایک میں سنہری انعام چھپا ہے!');say(n+' رنگ');
+  $('boxes').innerHTML=Array.from({length:10},(_,i)=>{const u=S_.used.includes(i),c=COLOURS[(i*3+1)%8][2];return `<button class="box${u?' open used':''}" data-i="${i}" ${u?'disabled':''} aria-label="تحفہ ${i+1}"><svg viewBox="0 0 100 104"><path d="M10 40h80v54a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="${c}"/><path d="M70 40h20v54a8 8 0 0 1-8 8H70z" fill="#000" opacity=".14"/><g class="lid"><path d="M50 22C30 0 14 10 24 20s20 4 26 2c6 2 16 8 26-2s-6-20-26 2z" fill="#fff" stroke="${c}" stroke-width="3"/><rect x="4" y="22" width="92" height="22" rx="6" fill="${c}"/><rect x="4" y="22" width="92" height="22" rx="6" fill="#fff" opacity=".22"/><rect x="42" y="22" width="16" height="22" fill="#fff"/></g></svg><b class="num">${u?'':i+1}</b></button>`}).join('');
+}
+$('boxes').onclick=e=>{
+  const b=e.target.closest('.box');if(!b||b.disabled||busy)return;busy=true;audio();
+  const i=+b.dataset.i,gold=i===S_.gold;S_.used.push(i);S.roll();b.classList.add('shake');
+  wait(()=>{b.classList.add('open');gold?S.gold():S.open();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,gold?['#ffd84a','#f5a800','#fff']:COLOURS.map(c=>c[2]));
+    wait(()=>{busy=false;if(S_.used.length===10){S_.used=[];S_.gold=rnd(10)}ask(gold)},650)},640);
+};
+// every question comes once before any repeats; about one turn in four is an activity
+function draw(){
+  const act=S_.since>=2&&Math.random()<.45||S_.since>=4, key=act?'play':'quiz', src=act?PLAY:QUIZ;
+  if(!S_[key].length)S_[key]=shuffle(src.map((_,i)=>i));
+  S_.since=act?0:S_.since+1; return {act,d:src[S_[key].pop()]};
+}
+function ask(gold){
+  const {act,d}=draw();cur={act,d,worth:gold?2:1};done=false;
+  $('sign').hidden=$('boxes').hidden=true;$('quiz').hidden=false;$('gold').hidden=!gold;
+  $('pic').textContent=d[0];$('tags').textContent=d[1];$('q').innerHTML=ltr(d[2]);$('fb').textContent='';
+  $('time').hidden=$('skip').hidden=!act;$('next').hidden=!act;$('ans').innerHTML='';
+  if(act){$('next').textContent='کر لیا!';timer(d[3])}
+  else{order=shuffle(d[3]);$('ans').innerHTML=order.map((a,i)=>`<button data-i="${i}">${esc(a)}</button>`).join('')}
+  const s=ANIMAL[d[act?4:5]];s&&s();wait(()=>say(d[2]),s?1300:250);scrollTo({top:0,behavior:'smooth'});
+}
+$('pic').onclick=()=>{audio();if(cur)(ANIMAL[cur.d[cur.act?4:5]]||S.open)()};
+$('say').onclick=()=>{audio();if(cur)say(cur.d[2])};
+function timer(sec){
+  let left=sec;const bar=$('time').firstElementChild;bar.style.transition='none';bar.style.width='100%';bar.offsetWidth;bar.style.transition='';
+  clock=setInterval(()=>{left--;bar.style.width=left/sec*100+'%';if(left>0)S.tick(left<=3);else{clearInterval(clock);S.bell();$('fb').innerHTML='<b>وقت ختم!</b>کیا چیلنج پورا ہوا؟'}},1000);
+}
+function award(){me().s+=cur.worth;board();S.right();rain(60)}
+$('ans').onclick=e=>{
+  const b=e.target.closest('button');if(!b||done)return;done=true;audio();clearTimeout(later);hush();
+  const right=cur.d[3][0],ok=order[b.dataset.i]===right,word=ok?pick(PRAISE):'اچھی کوشش!';
+  [...$('ans').children].forEach((x,i)=>{x.disabled=true;if(order[i]===right)x.className='ok';else if(x===b)x.className='no'});
+  ok?award():S.wrong();$('fb').innerHTML=`<b>${word}</b>${ltr(cur.d[4])}`;wait(()=>say(word+' '+cur.d[4]),ok?1300:700);
+  $('next').textContent='اگلی باری';$('next').hidden=false;$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+$('next').onclick=()=>{
+  audio();if(!cur)return;
+  if(cur.act&&!done){done=true;clearInterval(clock);clearTimeout(later);hush();award();$('fb').innerHTML=`<b>${pick(PRAISE)}</b>`;$('skip').hidden=$('time').hidden=true;$('next').textContent='اگلی باری';return}
+  advance();
+};
+$('skip').onclick=()=>{audio();S.tap();advance()};
+function advance(){
+  S_.turn++;if(S_.turn>=S_.players.length){S_.turn=0;S_.round++}
+  S_.round>S_.rounds?finish():turnStart();
+}
+/* animal game: ask up to 5 questions, guess any time after the first */
+let beast=null,pack=[],asked=[],misses=0,over=false;
+const prize=()=>Math.max(1,(asked.length<3?3:asked.length<5?2:1)-misses);
+function hunt(){
+  if(!S_.beasts.length)S_.beasts=shuffle(BEASTS.map((_,i)=>i));
+  beast=BEASTS[S_.beasts.pop()];asked=[];misses=0;over=false;
+  // three look-alikes with the same number of legs where possible, then any
+  const o=shuffle(BEASTS.filter(b=>b!==beast)),near=o.filter(b=>b[4]===beast[4]).slice(0,3);
+  pack=shuffle([beast,...near,...o.filter(b=>!near.includes(b)).slice(0,5-near.length)]);
+  $('sign').hidden=$('balloons').hidden=true;$('beast').hidden=false;$('bNext').parentNode.hidden=true;
+  paint('#7ed08a');$('bTitle').textContent=me().n+'، بوجھو میں کون ہوں؟';$('hid').className='q';$('hid').textContent='؟';
+  $('told').textContent='پہلے ایک سوال چنو۔ کم سوال، زیادہ ستارے!';
+  $('who').className='wait';$('who').innerHTML=pack.map((b,i)=>`<button data-i="${i}" disabled><i>${b[0]}</i>${b[1]}</button>`).join('');
+  drawAsks();S.turn();$('bTitle').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});
+}
+function drawAsks(){
+  $('asks').innerHTML=ASKS.map((q,i)=>asked.includes(i)||over?`<button disabled><small>${q}</small><b>${beast[3+i]}</b></button>`:`<button data-i="${i}">${q}</button>`).join('');
+  const n=prize();$('worth').innerHTML=over?'':[0,1,2].map(i=>i<n?STAR:STAR.replace('"star"','"star off"')).join('');
+}
+$('asks').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||over)return;audio();
+  const i=+b.dataset.i;asked.push(i);S.pop(COLOURS[i][3]);drawAsks();
+  $('who').className='';[...$('who').children].forEach(x=>x.disabled=x.className==='no');
+  $('told').textContent=asked.length<5?'بوجھ لیا؟ جانور چنو، یا ایک اور سوال پوچھو۔':'پانچوں سوال ہو گئے! اب بتاؤ، یہ کون سا جانور ہے؟';
+  wait(()=>say(ASKS[i]+' '+beast[3+i]),350);
+};
+$('who').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||over)return;audio();
+  if(pack[b.dataset.i]===beast){cur={worth:prize()};award();return reveal(pick(PRAISE))}
+  misses++;b.disabled=true;b.className='no';S.wrong();
+  if(misses>=2)return reveal('اچھی کوشش!');
+  $('told').textContent='یہ نہیں! ایک موقع اور ہے۔'+(asked.length<5?' چاہو تو ایک اور سوال پوچھ لو۔':'');drawAsks();
+};
+function reveal(word){
+  over=true;drawAsks();$('who').innerHTML='';$('hid').className='';$('hid').textContent=beast[0];
+  const t='یہ سب سوال '+beast[1]+' کے بارے میں تھے۔';
+  $('told').innerHTML=`<b>${word} جواب: ${beast[1]} <bdi class="num">${beast[2]}</bdi></b>${t}`;
+  $('bNext').parentNode.hidden=false;$('bNext').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});
+  wait(()=>{ANIMAL[beast[8]]?.();wait(()=>say(word+' '+t),1400)},1100);
+}
+$('hid').onclick=()=>{if(over){audio();(ANIMAL[beast[8]]||S.open)()}};
+$('bNext').onclick=()=>{audio();if(over)advance()};
+$('quit').onclick=()=>{audio();S.tap();finish()};
+function finish(){
+  stop();cur=null;paint('#ffd23c');show('end');
+  const r=[...S_.players].sort((a,b)=>b.s-a.s),top=r[0].s,w=r.filter(p=>p.s===top);
+  const place=p=>1+r.filter(q=>q.s>p.s).length;
+  $('win').textContent=!top?'سب نے خوب کھیلا!':r.length===1?`شاباش ${r[0].n}!`:w.length===1?`${w[0].n} کی جیت!`:'مقابلہ برابر! '+w.map(p=>p.n).join('، ');
+  const col=['','#e8a400','#7d8aa5','#b8683a'],h=[0,130,95,70],t=r.slice(0,3);
+  $('podium').innerHTML=(t.length===3?[t[1],t[0],t[2]]:t).map(p=>`<div class="step"><i>${p.a}</i>${esc(p.n)}<br><b class="num">${p.s}</b> ${STAR}<div class="num" style="background:${col[place(p)]};height:${h[place(p)]}px">${place(p)}</div></div>`).join('');
+  $('rest').innerHTML=r.slice(3).map(p=>`<span class="pl" style="background:#ece9f7"><i>${p.a}</i>${esc(p.n)}<b class="num">${p.s}</b>${STAR}</span>`).join('');
+  $('win').focus({preventScroll:true});scrollTo(0,0);S.win();rain(120);wait(()=>say($('win').textContent),3000);
+}
+$('again').onclick=()=>{audio();begin()};
+$('fresh').onclick=()=>{audio();S.tap();stop();paint('#38bdf8');show('setup');drawSetup()};
+
+/* ---------- confetti ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function bits(n,f){if(calm.matches)return;const els=Array.from({length:n},()=>{const e=document.createElement('i');Object.entries(f()).forEach(([k,v])=>e.style.setProperty(k,v));return e});$('fx').append(...els);setTimeout(()=>els.forEach(e=>e.remove()),2700)}
+function burst(x,y,cs){bits(22,()=>({left:x+'px',top:y+'px',background:pick(cs),'--x':rnd(260)-130+'px','--y':rnd(260)-130+'px','animation-duration':'.7s'}))}
+function rain(n){bits(n,()=>({left:rnd(100)+'%',top:'-20px',background:pick(COLOURS)[2],'--x':rnd(120)-60+'px','--y':'108vh','animation-delay':Math.random()*.6+'s'}))}
+
+/* ---------- toggles and start-up ---------- */
+const tog=()=>{$('tSound').setAttribute('aria-pressed',sound);$('tMusic').setAttribute('aria-pressed',music);store.set('sound',sound);store.set('music',music);levels()};
+$('tSound').onclick=()=>{sound=!sound;audio();tog();sound?S.tap():hush()};
+$('tMusic').onclick=()=>{music=!music;audio();tog()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+function boot(d){if(d&&d.players)Object.assign(S_,d);tog();drawSetup();show(S_.view);if(S_.view==='game')turnStart();else if(S_.view==='end')finish()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S_);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
